@@ -1,0 +1,17 @@
+#add new filed in app_user table
+ALTER TABLE app_user add COLUMN name  VARCHAR(50);
+
+#To alter price data type float to Numeric type
+ALTER TABLE sku ALTER COLUMN price TYPE NUMERIC(20, 2);
+
+ALTER TABLE app_user ADD COLUMN reset_uuid VARCHAR(255);
+ALTER TABLE app_user ADD COLUMN uuid_used BOOLEAN DEFAULT FALSE;
+ALTER TABLE products ADD COLUMN featured_products BOOLEAN DEFAULT FALSE, ADD COLUMN popular_products BOOLEAN DEFAULT FALSE;
+
+
+
+
+ alter table app_user alter name type varchar(255);
+     alter table sku alter name type varchar(255);
+     alter table user_address alter name type varchar(255);
+     alter table cart_item add temporary_cart_id varchar(255);

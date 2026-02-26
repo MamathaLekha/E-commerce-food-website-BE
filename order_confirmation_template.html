@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Order Confirmation</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0;">
+<div style="max-width: 600px; margin: 20px auto; background: #ffffff; padding: 30px; border: 1px solid #e4e4e4;">
+    <!-- Header -->
+    <div style="border-bottom: 1px solid #e4e4e4;">
+        <p style="font-size: 20px;">Ammamia Bites Order Confirmed</p>
+    </div>
+    <div style="padding: 5px;">
+        <p style="font-size: 14px; color: #777; padding-bottom: 0px;">ammamiabites@gmail.com</p>
+        <p style="font-size: 14px; color: #777; padding-top: 0px;">to me</p>
+    </div>
+
+
+    <!-- Logo and Thank You Message -->
+    <div style="text-align: start; margin: 25px;">
+        <div style="display: flex; gap: 5px;">
+            <div style=" display: inline-block; padding: 15px; border-radius: 50%;">
+                <img src="http://13.127.230.135:9674/file_upload/view_file/676e978fc49f2439ce305faa" width="100%" height="150px">
+<!--                <img src="http://13.127.230.135:9674/file_upload/view_file/676e9719c49f2439ce305fa8" width="50px" height="50px">-->
+<!--                <p style="color: #ffffff; font-size: 24px; margin: 0; height: 10px;">A</p>-->
+            </div>
+<!--            <h1 style="font-size: 24px; font-weight: bold; margin-top: 15px;">Ammamia Bites</h1>-->
+        </div>
+        <div>
+            <p style="font-size: 18px; color: #333;">Thank you for your purchase!</p>
+            <p style="font-size: 14px; color: #555;">Hi {{ data.customer_name }}, we're getting your order ready to be
+                shipped. We will notify you when it has been sent. Please check order history to keep updated.{{data.order_id}}</p>
+    <a
+        href="{{ data.target_url }}"
+        style="
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 4px;
+            cursor: pointer;
+        "
+        id="viewOrder"
+        onclick="goToHistory(event)"
+    >View your order</a>
+
+
+        </div>
+    </div>
+
+    <!-- Order Summary -->
+    <div style="border-top: 1px solid #e4e4e4; padding-top: 20px; margin-top: 20px;">
+        <h2 style="font-size: 18px; color: #333;">Order Summary</h2>
+
+        {% for item in data.cart_items %}
+        <div style="display:flex; align-items: center; justify-content: space-between; margin-top: 10px; border-bottom: 1px solid #e4e4e4; padding-bottom: 15px;width:100%;" >
+            <div style="display: flex; align-items: center;width:80%;">
+                <div style="width: 50px; height: 50px;">
+                    <img src="{{item.image}}" alt="" style="width: 100%; height: 100%; object-fit: cover;"/>
+                </div>
+                <div style="margin-left: 15px;">
+                    <p style="font-size: 14px; color: #333; margin: 0;">{{ item.name }}</p>
+                    <p style="font-size: 12px; color: #777; margin: 0;">Size: {{ item.weight }}  <span>{{ 'gm' if item.unit == 'grams' else 'kg' }}</span></p>
+                </div>
+            </div>
+            <div style="font-size: 14px; color: #333;width:20%;">{{ item.price }} Rs.</div>
+        </div>
+        {% endfor %}
+
+        <div style="display: flex; width: 100%;">
+            <div style="width: 70%;"></div>
+            <div style="margin-top: 20px; padding-top: 20px; width: 30%;text-align: right;">
+                <div style="display: flex; justify-content: space-between; font-size: 14px; color: #333; margin-top: 10px;">
+                    <div>Subtotal</div>
+                    <div style="margin-left: 10px;">{{ data.subtotal }} Rs.</div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 14px; color: #333; margin-top: 10px;">
+                    <div>Shipping</div>
+                    <div style="margin-left: 10px;">{{ data.shipping }}</div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 14px; color: #333; margin-top: 10px;">
+                    <div>Tax</div>
+                    <div style="margin-left: 10px;">{{ data.tax }}</div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: bold; color: #333; margin-top: 10px;">
+                    <div>Total</div>
+                    <div style="margin-left: 10px;">{{ data.total }} Rs.</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- Customer Information -->
+<div style="border-top: 1px solid #e4e4e4; padding-top: 20px; margin-top: 20px;">
+    <h2 style="font-size: 18px; color: #333;">Customer Information</h2>
+    <div style="font-size: 14px; color: #333; margin-top: 10px;">
+        <p style="font-weight: bold; margin: 0;">Shipping Address</p>
+<!--        <p style="margin: 0;"><a href="#" style="color: #007bff; text-decoration: none;">{{ data.shipping_address }}</a>-->
+             <p style="margin: 5px 0 0 0;">Name: {{ data.customer_name }}</p>
+            <p style="margin: 5px 0 0 0;">Address: {{ data.address }}</p>
+            <p style="margin: 5px 0 0 0;">Phone number: {{ data.phone_number }}</p>
+        </p>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; margin-top: 20px;width:100%;">
+        <div style="font-size: 14px; color: #333;width:50%;">
+            <p style="font-weight: bold; margin: 0;">Shipping Method</p>
+            <p style="margin: 5px 0 0 0;">{{ data.shipping_method }}</p>
+        </div>
+        <div style="font-size: 14px; color: #333;width:50%;text-align: right;">
+            <p style="font-weight: bold; margin: 0;">Payment Method</p>
+            <p style="margin: 5px 0 0 0;">{{ data.payment_method }}</p>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<div style="text-align: center; padding-top: 20px; margin-top: 20px; border-top: 1px solid #e4e4e4; font-size: 12px; color: #777;">
+    <p style="margin: 0;">If you have any questions, reply to this email or contact us at ammamiabites@gmail.com</p>
+</div>
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,13 @@
+class TableName:
+    PRODUCTS = 'products'
+    FILE_MATA_DATA = 'file_meta_data'
+    SKU='sku'
+    APP_USER= 'app_user'
+    CART='cart'
+    CART_ITEM='cart_item'
+    USER_ADDRESS='user_address'
+    CONTACT_US='contact_us'
+    ORDER='order'
+    PAYMENT='payment'
+    TEMPORARY_ORDER= 'temporary_order'
+    TEMPORARY_CART='temporary_cart'

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f4f4f4; margin: 0; padding: 0;">
+<table align="center" cellpadding="0" cellspacing="0"
+       style="width: 600px; background-color: #ffffff; border: 1px solid #e4e4e4; margin: 20px auto; padding: 20px;">
+    <!-- Header -->
+    <tr>
+        <td style="border-bottom: 1px solid #e4e4e4; padding: 15px 0;">
+            <p style="font-size: 20px; margin: 0; text-align: center;">Ammamia Bites Order Confirmed</p>
+        </td>
+    </tr>
+    <!-- Contact Info -->
+    <tr>
+        <td style="padding: 5px 0;">
+            <p style="font-size: 14px; color: #777; margin: 0;">ammamiabites@gmail.com</p>
+            <p style="font-size: 14px; color: #777; margin: 0;">to me</p>
+        </td>
+    </tr>
+    <!-- Logo and Thank You Message -->
+    <tr>
+        <td style="text-align: center; padding: 20px;">
+            <img src="https://api.ammamiabites.com/file_upload/view_file/677246fb8bef596c66ed947a" alt="Ammamia Bites Logo"
+                 style="width: 200px; height: auto; margin-bottom: 20px;">
+            <p style="font-size: 18px; color: #333; margin: 0;">Thank you for your purchase!</p>
+            <p style="font-size: 14px; color: #555;">
+                Hi {{ data.customer_name }}, we're getting your order ready to be shipped. We will notify you when it
+                has been sent. Please check order history to keep updated. <strong>{{ data.order_id }}</strong>
+            </p>
+            <a href="{{ data.target_url }}"
+               style="display: inline-block; margin-top: 20px; padding: 10px 20px; background-color: #007bff; color: #ffffff; text-decoration: none; border-radius: 4px;">View
+                your order</a>
+        </td>
+    </tr>
+    <!-- Order Summary -->
+    <tr>
+        <td style="padding-top: 20px; border-top: 1px solid #e4e4e4;">
+            <h2 style="font-size: 18px; color: #333; margin: 0 0 10px;">Order Summary</h2>
+            <table cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 10px;">
+                {% for item in data.cart_items %}
+                <tr>
+                    <td style="width: 50px; padding-right: 15px;">
+                        <img src="{{ item.image }}" alt="" style="width: 50px; height: 50px; object-fit: cover;">
+                    </td>
+                    <td style="text-align: left;">
+                        <p style="font-size: 14px; color: #333; margin: 0;">{{ item.name }}</p>
+                        <p style="font-size: 12px; color: #777; margin: 0;">Size: {{ item.weight }} <span>{{ 'gm' if item.unit == 'grams' else 'kg' }}</span>
+                        </p>
+                    </td>
+                    <td style="text-align: right; font-size: 14px; color: #333;">{{ item.price }} Rs.</td>
+                </tr>
+                <tr>
+                    <td colspan="3" style="border-bottom: 1px solid #e4e4e4; padding: 10px 0;"></td>
+                </tr>
+                {% endfor %}
+            </table>
+            <table cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 10px;">
+                <tr>
+                    <td style="text-align: left; font-size: 14px; color: #333;">Subtotal</td>
+                    <td style="text-align: right; font-size: 14px; color: #333;">{{ data.subtotal }} Rs.</td>
+                </tr>
+                <tr>
+                    <td style="text-align: left; font-size: 14px; color: #333;">Shipping</td>
+                    <td style="text-align: right; font-size: 14px; color: #333;">{{ data.shipping }}</td>
+                </tr>
+                <tr>
+                    <td style="text-align: left; font-size: 14px; color: #333;">Tax</td>
+                    <td style="text-align: right; font-size: 14px; color: #333;">{{ data.tax }}</td>
+                </tr>
+                <tr>
+                    <td style="text-align: left; font-size: 16px; font-weight: bold; color: #333;">Total</td>
+                    <td style="text-align: right; font-size: 16px; font-weight: bold; color: #333;">{{ data.total }}
+                        Rs.
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    <!-- Customer Information -->
+    <tr>
+        <td style="padding-top: 20px; border-top: 1px solid #e4e4e4;">
+            <h2 style="font-size: 18px; color: #333; margin: 0 0 10px;">Customer Information</h2>
+            <p style="font-size: 14px; color: #333; margin: 5px 0;">Name: {{ data.customer_name }}</p>
+            <p style="font-size: 14px; color: #333; margin: 5px 0;">Address: {{ data.address }}</p>
+            <p style="font-size: 14px; color: #333; margin: 5px 0;">Phone number: {{ data.phone_number }}</p>
+            <p style="font-size: 14px; color: #333; margin: 20px 0 0 0;">Shipping Method: {{ data.shipping_method }}</p>
+            <p style="font-size: 14px; color: #333; margin: 5px 0;">Payment Method: {{ data.payment_method }}</p>
+        </td>
+    </tr>
+    <!-- Footer -->
+    <tr>
+        <td style="padding-top: 20px; text-align: center; border-top: 1px solid #e4e4e4; font-size: 12px; color: #777;">
+            <p style="margin: 0;">If you have any questions, reply to this email or contact us at
+                ammamiabites@gmail.com</p>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
